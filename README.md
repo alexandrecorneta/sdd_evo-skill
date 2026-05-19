@@ -31,7 +31,6 @@ O resultado é código profissional, rastreável e com histórico Git limpo.
 
 - [Claude Code](https://docs.anthropic.com/en/docs/claude-code) instalado
 - Git configurado
-- Node.js 18+ (para o script de instalação)
 
 ---
 
@@ -51,14 +50,28 @@ irm https://raw.githubusercontent.com/alexandrecorneta/sdd_evo-skill/main/instal
 
 ### Opção 2 — Clone manual
 
+> **Atenção:** não use `cp -r .sdd-temp/.claude ./` — isso sobrescreve seu `settings.json`,
+> plugins e memória do Claude Code. Copie apenas os arquivos necessários:
+
 ```bash
 # Clone o repositório temporariamente
 git clone https://github.com/alexandrecorneta/sdd_evo-skill.git .sdd-temp
 
-# Copie os arquivos para o seu projeto
-cp -r .sdd-temp/.claude ./
-cp -r .sdd-temp/references ./
-cp .sdd-temp/CLAUDE.md ./
+# Crie as pastas necessárias
+mkdir -p .claude/skills/ideia .claude/commands references
+
+# Copie apenas os arquivos da skill (sem tocar no seu .claude existente)
+cp .sdd-temp/.claude/skills/ideia/SKILL.md .claude/skills/ideia/SKILL.md
+cp .sdd-temp/.claude/commands/research.md  .claude/commands/research.md
+cp .sdd-temp/.claude/commands/spec.md      .claude/commands/spec.md
+cp .sdd-temp/.claude/commands/execute.md   .claude/commands/execute.md
+cp .sdd-temp/.claude/commands/quick.md     .claude/commands/quick.md
+cp .sdd-temp/.claude/commands/mapear.md    .claude/commands/mapear.md
+cp .sdd-temp/.claude/commands/pausar.md    .claude/commands/pausar.md
+cp -r .sdd-temp/references/. references/
+
+# Copie o CLAUDE.md apenas se não existir
+[ ! -f CLAUDE.md ] && cp .sdd-temp/CLAUDE.md CLAUDE.md
 
 # Remova o temporário
 rm -rf .sdd-temp
